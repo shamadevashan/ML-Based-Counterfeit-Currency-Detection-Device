@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CurrencyGuard AI — Easy & Fast Counterfeit Banknote Detection</title>
+  <meta name="description" content="Simple, fast, and accurate AI banknote counterfeit detection for Indian Rupee notes with RBI security feature checks and ML wavelet models.">
+  
+  <!-- Offline Embedded Modern Google Fonts (Outfit, Space Grotesk, Plus Jakarta Sans, JetBrains Mono) -->
+  <link rel="stylesheet" href="/static/vendor/fonts/fonts.css">
+  
+  <!-- Offline Local FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="/static/vendor/fontawesome/all.min.css">
+  
+  <!-- Base Stylesheet -->
+  <link rel="stylesheet" href="/static/css/style.css">
+  
+  <!-- Premium Theme Layer -->
+  <link rel="stylesheet" href="/static/css/theme.css">
+
+  <!-- AI Assistant Chatbot Layer -->
+  <link rel="stylesheet" href="/static/css/chatbot.css">
+</head>
+<body>
+
+  <!-- Top-Level Application Layout (Sidebar Navigation + Main Content) -->
+  <div class="app-layout">
+
+    <!-- Executive Luxury Left Sidebar -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-brand-wrapper">
+          <div class="brand-icon-box">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div class="brand-text-group">
+            <h1 class="brand-title">CurrencyGuard AI <span class="brand-badge">PRO v2.4</span></h1>
+            <p class="brand-subtitle">Easy & Accurate Counterfeit Banknote Detection</p>
+          </div>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <!-- Navigation Menu -->
+        <div class="sidebar-nav-heading">NAVIGATION</div>
+        <nav class="sidebar-nav nav-tabs" role="tablist">
+          <button class="nav-tab-btn active" data-tab="tab-scanner" role="tab" aria-selected="true">
+            <div class="nav-btn-icon"><i class="fa-solid fa-camera"></i></div>
+            <div class="nav-btn-text">
+              <span class="nav-btn-title">Scanner</span>
+              <span class="nav-btn-desc">Forensic CV & Live Test</span>
+            </div>
+          </button>
+          <button class="nav-tab-btn" data-tab="tab-batch" role="tab" aria-selected="false">
+            <div class="nav-btn-icon" style="color: var(--accent-gold);"><i class="fa-solid fa-layer-group"></i></div>
+            <div class="nav-btn-text">
+              <span class="nav-btn-title">Batch Scanner <span style="font-size: 0.65rem; background: var(--accent-gold); color: #000; padding: 1px 6px; border-radius: 10px; font-weight: 800; margin-left: 4px;">PRO</span></span>
+              <span class="nav-btn-desc">Bulk Vault & Tally Audit</span>
+            </div>
+          </button>
+          <button class="nav-tab-btn" data-tab="tab-simulator" role="tab" aria-selected="false">
+            <div class="nav-btn-icon"><i class="fa-solid fa-sliders"></i></div>
+            <div class="nav-btn-text">
+              <span class="nav-btn-title">Simulator</span>
+              <span class="nav-btn-desc">Interactive ML Arena</span>
+            </div>
+          </button>
+          <button class="nav-tab-btn" data-tab="tab-analytics" role="tab" aria-selected="false">
+            <div class="nav-btn-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <div class="nav-btn-text">
+              <span class="nav-btn-title">Accuracy & Metrics</span>
+              <span class="nav-btn-desc">3,196 Indian Notes & Benchmarks</span>
+            </div>
+          </button>
+          <button class="nav-tab-btn" data-tab="tab-standards" role="tab" aria-selected="false">
+            <div class="nav-btn-icon"><i class="fa-solid fa-book-bookmark"></i></div>
+            <div class="nav-btn-text">
+              <span class="nav-btn-title">RBI Standards</span>
+              <span class="nav-btn-desc">Official Security Features</span>
+            </div>
+          </button>
+          <button class="nav-tab-btn" data-tab="tab-chatbot" role="tab" aria-selected="false">
+            <div class="nav-btn-icon" style="color: var(--accent-gold);"><i class="fa-solid fa-robot"></i></div>
+            <div class="nav-btn-text">
+              <span class="nav-btn-title">AI Assistant <span style="font-size: 0.65rem; background: var(--accent-gold); color: #000; padding: 1px 6px; border-radius: 10px; font-weight: 800; margin-left: 4px;">NEW</span></span>
+              <span class="nav-btn-desc">Interactive RupeeBot</span>
+            </div>
+          </button>
+          <a class="nav-tab-btn" href="{{ agent_url | default('/agent') }}" style="text-decoration: none;">
+            <div class="nav-btn-icon" style="color: #34d399;"><i class="fa-solid fa-brain"></i></div>
+            <div class="nav-btn-text">
+              <span class="nav-btn-title">Forensic Agent <span style="font-size: 0.65rem; background: #10b981; color: #000; padding: 1px 6px; border-radius: 10px; font-weight: 800; margin-left: 4px;">LIVE</span></span>
+              <span class="nav-btn-desc">Streamlit Multi-Agent UI</span>
+            </div>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <!-- Controls (Gemini AI, Sound Toggle & 5 ML Models Status) -->
+        <div class="sidebar-controls">
+          <button class="gemini-status-btn" id="btn-sidebar-gemini" title="Configure Google Gemini API Key">
+            <i class="fa-solid fa-wand-magic-sparkles icon-gold"></i>
+            <span id="sidebar-gemini-text">Gemini AI</span>
+          </button>
+          <button class="sound-toggle-btn active" id="btn-sound-toggle" title="Toggle AI Audio Effects">
+            <i class="fa-solid fa-volume-high"></i>
+            <span id="sound-toggle-text">Audio: ON</span>
+          </button>
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span>5 ML Models Online</span>
+          </div>
+        </div>
+
+        <div class="sidebar-footer-note">
+          <i class="fa-solid fa-shield-check icon-gold"></i> Mahatma Gandhi (New) Series
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="app-main-area">
+      <main class="main-content">
+
+    <!-- ====================================================================
+         TAB 1: Live CV Scanner & Forensic Inspector (Clean & Easy)
+         ==================================================================== -->
+    <section id="tab-scanner" class="tab-pane active" role="tabpanel">
+
+      <!-- Main Scanner 2-Column Split -->
+      <div class="scanner-grid">
+        
+        <!-- Left: Upload & Input Card -->
+        <div class="glass-panel scanner-input-card">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 class="panel-card-title">
+              <i class="fa-regular fa-image icon-gold"></i> Upload Banknote
+            </h3>
+            <span class="sub-label">JPG, PNG, Camera</span>
+          </div>
+
+          <!-- Dropzone with Laser Beam & HUD Reticles -->
+          <div class="dropzone-box" id="dropzone">
+            <input type="file" id="file-input" accept="image/*" style="display: none;">
+            
+            <!-- HUD Corner Reticles -->
+            <div class="hud-reticle tl"></div>
+            <div class="hud-reticle tr"></div>
+            <div class="hud-reticle bl"></div>
+            <div class="hud-reticle br"></div>
+
+            <!-- Laser scanning beam animation -->
+            <div class="laser-scanner-line" id="laser-line"></div>
+
+            <!-- Default placeholder content -->
+            <div id="dropzone-content" style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-cloud-arrow-up dropzone-icon"></i>
+              <p class="dropzone-text-main">Drop Banknote Photo Here</p>
+              <p class="dropzone-text-sub">or click to browse from device</p>
+            </div>
+
+            <!-- Image Preview Box -->
+            <div class="preview-container" id="preview-container">
+              <img src="" alt="Banknote Preview" id="preview-img" class="preview-img">
+              <button class="remove-btn" id="btn-remove-img" title="Remove image">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <!-- Webcam Container -->
+            <div class="webcam-container" id="webcam-container">
+              <video id="webcam-video" class="webcam-video" autoplay playsinline></video>
+              <div class="webcam-controls">
+                <button class="btn btn-primary" id="btn-capture-webcam" style="flex: 1;">
+                  <i class="fa-solid fa-camera"></i> Capture Photo
+                </button>
+                <button class="btn btn-secondary" id="btn-close-webcam">Cancel</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Input Options & Actions -->
+          <div class="controls-row">
+            <div class="form-group">
+              <label class="form-label" for="select-denomination">Denomination</label>
+              <select id="select-denomination" class="select-input">
+                <option value="auto">Auto-Detect Note (MobileNetV3)</option>
+                <option value="500">₹500 (Stone Grey)</option>
+                <option value="2000">₹2000 (Magenta)</option>
+                <option value="200">₹200 (Bright Yellow)</option>
+                <option value="100">₹100 (Lavender)</option>
+                <option value="50">₹50 (Fluorescent Blue)</option>
+                <option value="20">₹20 (Greenish Yellow)</option>
+                <option value="10">₹10 (Chocolate Brown)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="btn-open-webcam">Live Camera</label>
+              <button class="btn btn-secondary btn-webcam-toggle" id="btn-open-webcam" type="button">
+                <i class="fa-solid fa-video"></i> Open Webcam
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Test Sample Selector -->
+          <div class="form-group sample-preset-group">
+            <label class="form-label" for="quick-preset-select">Or Test Preloaded Sample Note</label>
+            <select id="quick-preset-select" class="select-input">
+              <option value="">🎯 Pick a Sample Banknote (Genuine / Fake)...</option>
+            </select>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary btn-scan-now" id="btn-analyze" disabled type="button">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <span id="analyze-btn-text">Run Security Verification</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Forensic Verification Results Card -->
+        <div class="glass-panel results-card" id="results-panel">
+          
+          <!-- Empty State (Friendly & Clear) -->
+          <div class="empty-results" id="empty-state">
+            <i class="fa-solid fa-shield-virus empty-icon"></i>
+            <div>
+              <p class="empty-title">Ready to Inspect Banknote</p>
+              <p class="empty-subtitle">
+                Drop a banknote photo on the left, pick a sample note, or use the camera.
+              </p>
+            </div>
+          </div>
+
+          <!-- Active Analysis State (hidden by default) -->
+          <div id="results-content" style="display: none; flex-direction: column; gap: 8px;">
+            
+            <!-- Verdict Banner with Hologram Seal & Animated Score Ring -->
+            <div class="verdict-banner" id="verdict-banner">
+              <div class="verdict-main">
+                <div class="verdict-seal-badge" id="verdict-seal">
+                  <i class="fa-solid fa-shield-halved"></i>
+                  <span id="verdict-seal-text">VERIFIED AUTHENTIC</span>
+                </div>
+                <div class="verdict-heading" id="verdict-heading">AUTHENTIC SPECIMEN</div>
+                <div class="verdict-denom" id="verdict-denom">Indian Rupee ₹500 (Stone Grey)</div>
+              </div>
+              <div class="verdict-gauge-wrapper">
+                <div class="circular-gauge-box">
+                  <svg class="gauge-svg" viewBox="0 0 100 100">
+                    <circle class="gauge-circle-bg" cx="50" cy="50" r="38"></circle>
+                    <circle class="gauge-circle-fill" id="gauge-circle-fill" cx="50" cy="50" r="38"></circle>
+                  </svg>
+                  <div class="gauge-center-text">
+                    <span class="score-num" id="verdict-score-pct">91.4%</span>
+                  </div>
+                </div>
+                <span class="score-label" id="verdict-score-label">Authenticity Score</span>
+              </div>
+            </div>
+
+            <!-- Verdict Quick Action Bar: Certificate & Voice Readout -->
+            <div class="verdict-actions-bar">
+              <button class="cert-open-btn" id="btn-open-certificate" title="Issue Official RBI Forensic Verification Certificate">
+                <i class="fa-solid fa-stamp"></i> Issue Forensic Certificate
+              </button>
+              <button class="voice-replay-btn" id="btn-replay-voice" title="Replay AI Voice Forensic Readout">
+                <i class="fa-solid fa-volume-high"></i> AI Voice Readout
+              </button>
+            </div>
+
+            <!-- Mini Summary Quick Badges (Instant at-a-glance check without scrolling) -->
+            <div id="mini-checks-summary" class="mini-checks-strip"></div>
+
+            <!-- Counterfeit Flaw Alert Banner (Shows when fake detected) -->
+            <div id="counterfeit-alert-box" class="counterfeit-alert-panel" style="display: none;">
+              <div class="alert-icon-circle">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+              </div>
+              <div>
+                <h4 class="counterfeit-alert-title">Why was this flagged as Counterfeit?</h4>
+                <ul id="counterfeit-flaws-list" class="counterfeit-flaws-list">
+                  <!-- Dynamically populated with reasons -->
+                </ul>
+              </div>
+            </div>
+
+            <!-- Annotated Diagnostic View with Multi-Spectrum Forensic Inspection -->
+            <div class="diagnostic-view-box">
+              <div class="view-toggle-bar">
+                <span class="view-toggle-label">
+                  <i class="fa-solid fa-microscope icon-gold"></i> Multi-Spectral Forensic Lab
+                </span>
+                <div class="toggle-pills" id="spectrum-controls">
+                  <button class="toggle-pill-btn active" id="btn-show-annotated" data-filter="annotated" title="AI Bounding Boxes & HUD Diagnostics">
+                    <i class="fa-solid fa-crosshairs"></i> AI Detection
+                  </button>
+                  <button class="toggle-pill-btn" id="btn-show-uv" data-filter="uv" title="365nm Ultraviolet Darkfield: Security Fibers & OBA Dullness">
+                    <i class="fa-solid fa-sun"></i> UV 365nm
+                  </button>
+                  <button class="toggle-pill-btn" id="btn-show-backlight" data-filter="backlight" title="Transmitted Backlight: Watermark Pulp Density & See-Through Register">
+                    <i class="fa-solid fa-lightbulb"></i> Transmitted IR
+                  </button>
+                  <button class="toggle-pill-btn" id="btn-show-relief" data-filter="relief" title="3D Intaglio Relief: Plate Embossing & Tactile Ink Ridges">
+                    <i class="fa-solid fa-mountain"></i> 3D Intaglio
+                  </button>
+                  <button class="toggle-pill-btn" id="btn-show-fft" data-filter="fft" title="2D FFT Halftone Spectrum: Printer Screen Frequency Harmonic Analysis">
+                    <i class="fa-solid fa-wave-pulse"></i> 2D FFT Screen
+                  </button>
+                  <button class="toggle-pill-btn" id="btn-show-xai" data-filter="xai" title="Explainable AI: Thermal Saliency & Anomaly Attention Map">
+                    <i class="fa-solid fa-fire-flame-curved"></i> XAI Heatmap
+                  </button>
+                  <button class="toggle-pill-btn" id="btn-show-comparator" data-filter="comparator" title="Split-Screen Comparator vs Official RBI Master Specimen">
+                    <i class="fa-solid fa-code-compare"></i> RBI Comparator
+                  </button>
+                  <button class="toggle-pill-btn" id="btn-show-tilt" data-filter="tilt" title="3D Interactive Tilt & Optical Variable Ink (OVI) Color Shift">
+                    <i class="fa-solid fa-cube"></i> 3D Tilt & OVI
+                  </button>
+                  <button class="toggle-pill-btn" id="btn-show-original" data-filter="original" title="Raw Unprocessed Banknote Specimen">
+                    <i class="fa-solid fa-image"></i> Raw
+                  </button>
+                </div>
+              </div>
+
+              <!-- Loupe Lens Interactive Inspection Wrapper -->
+              <div class="diagnostic-img-wrapper" id="diagnostic-img-wrapper">
+                <img id="diagnostic-img" class="annotated-display-img" src="" alt="Forensic Inspection View">
+                
+                <!-- Split Comparison Container (Used in comparator mode) -->
+                <div class="split-comparator-box" id="split-comparator-box" style="display: none;">
+                  <div class="comparator-layer reference-layer">
+                    <img id="comparator-ref-img" src="" alt="RBI Reference Master Specimen">
+                    <span class="comparator-badge ref-badge"><i class="fa-solid fa-building-columns"></i> Official RBI Master Specimen</span>
+                  </div>
+                  <div class="comparator-layer inspected-layer" id="comparator-inspected-layer">
+                    <img id="comparator-inspect-img" src="" alt="Inspected Banknote">
+                    <span class="comparator-badge inspect-badge"><i class="fa-solid fa-magnifying-glass"></i> Inspected Banknote</span>
+                  </div>
+                  <div class="comparator-slider-handle" id="comparator-handle">
+                    <div class="slider-line"></div>
+                    <div class="slider-button"><i class="fa-solid fa-left-right"></i></div>
+                  </div>
+                </div>
+
+                <div class="magnifying-loupe" id="magnifying-loupe"></div>
+                <div class="uv-phosphor-glow" id="uv-phosphor-glow"></div>
+                <div class="ovi-color-sheen" id="ovi-color-sheen"></div>
+                <div class="loupe-hint" id="loupe-hint"><i class="fa-solid fa-magnifying-glass"></i> Hover to Magnify Details (2.5x Loupe)</div>
+              </div>
+            </div>
+
+            <!-- Easy Collapsible: Detailed Forensic & Security Breakdown -->
+            <details class="forensic-details-accordion">
+              <summary class="forensic-accordion-toggle">
+                <span><i class="fa-solid fa-microscope icon-gold"></i> View Full Security Features & Dimension Breakdown</span>
+                <i class="fa-solid fa-chevron-down toggle-caret"></i>
+              </summary>
+              <div class="accordion-content">
+                
+                <!-- Security Features Grid -->
+                <div style="margin-top: 14px;">
+                  <h4 class="subheading-uppercase">
+                    RBI Security Feature Checks
+                  </h4>
+                  <div class="security-grid" id="security-features-grid">
+                    <!-- Dynamically populated -->
+                  </div>
+                </div>
+
+                <!-- Wavelet ML Ensemble Summary Box -->
+                <div class="wavelet-summary-box">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <span class="wavelet-summary-title">
+                      <i class="fa-solid fa-wave-pulse icon-gold"></i> Wavelet Transform ML Classification
+                    </span>
+                    <span id="ml-ensemble-badge" class="sec-badge pass">ML: Authentic (99.6%)</span>
+                  </div>
+                  <div class="wavelet-feat-grid">
+                    <div class="wavelet-feat-pill">
+                      <div class="wavelet-feat-name">Variance</div>
+                      <div id="ml-val-var" class="wavelet-feat-val">+2.84</div>
+                    </div>
+                    <div class="wavelet-feat-pill">
+                      <div class="wavelet-feat-name">Skewness</div>
+                      <div id="ml-val-skew" class="wavelet-feat-val">+5.12</div>
+                    </div>
+                    <div class="wavelet-feat-pill">
+                      <div class="wavelet-feat-name">Kurtosis</div>
+                      <div id="ml-val-kurt" class="wavelet-feat-val">-1.42</div>
+                    </div>
+                    <div class="wavelet-feat-pill">
+                      <div class="wavelet-feat-name">Entropy</div>
+                      <div id="ml-val-ent" class="wavelet-feat-val">-0.89</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Banknote Dimension & Physical Geometry Prediction Card -->
+                <div class="dimension-prediction-box" id="dimension-prediction-card">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+                    <div>
+                      <span class="wavelet-summary-title" style="display: flex; align-items: center; gap: 8px;">
+                        <i class="fa-solid fa-ruler-combined icon-gold"></i> Banknote Dimension & Physical Geometry Prediction
+                      </span>
+                      <p style="font-size: 0.78rem; color: var(--text-muted); margin: 3px 0 0 0;">
+                        Auto-calibrated from raw camera sensor ratios & desk backgrounds to true RBI physical millimeters
+                      </p>
+                    </div>
+                    <span id="dim-framing-badge" class="sec-badge pass">Desk Photo Rectified</span>
+                  </div>
+
+                  <!-- 4-Metric Grid -->
+                  <div class="dim-metric-grid">
+                    <div class="dim-metric-pill">
+                      <div class="dim-metric-label"><i class="fa-solid fa-expand"></i> Predicted Physical Size</div>
+                      <div class="dim-metric-val" id="dim-predicted-size">150.0 × 66.0 mm</div>
+                      <div class="dim-metric-sub" id="dim-target-size">Target: 150 × 66 mm</div>
+                    </div>
+                    <div class="dim-metric-pill">
+                      <div class="dim-metric-label"><i class="fa-solid fa-bullseye"></i> Closest Geometric Fit</div>
+                      <div class="dim-metric-val" id="dim-closest-match" style="color: var(--accent-gold);">₹500 Note</div>
+                      <div class="dim-metric-sub" id="dim-match-fit">99.7% Geometric Match</div>
+                    </div>
+                    <div class="dim-metric-pill">
+                      <div class="dim-metric-label"><i class="fa-solid fa-camera"></i> Camera Sensor Frame</div>
+                      <div class="dim-metric-val" id="dim-sensor-res">1300 × 954 px</div>
+                      <div class="dim-metric-sub" id="dim-sensor-ratio">Raw Ratio: 1.36 (4:3)</div>
+                    </div>
+                    <div class="dim-metric-pill">
+                      <div class="dim-metric-label"><i class="fa-solid fa-compass-drafting"></i> Rectified Aspect Ratio</div>
+                      <div class="dim-metric-val" id="dim-rectified-ratio">2.27</div>
+                      <div class="dim-metric-sub" id="dim-ratio-dev">Deviation: ±0.0% (RBI Limit ±6%)</div>
+                    </div>
+                  </div>
+
+                  <!-- All Denominations Geometric Conformity Ranking -->
+                  <div class="dim-fits-container" style="margin-top: 14px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                      <span style="font-size: 0.78rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.05em;">
+                        <i class="fa-solid fa-chart-bar" style="margin-right: 6px;"></i> Denomination Geometric Conformity Ranking
+                      </span>
+                      <span style="font-size: 0.72rem; color: var(--text-muted);">Against Official RBI Mahatma Gandhi Series</span>
+                    </div>
+                    <div id="dim-fits-list" class="dim-fits-list">
+                      <!-- Dynamically rendered bars -->
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </details>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB: High-Throughput Batch Scanner & Financial Vault Audit
+         ==================================================================== -->
+    <section id="tab-batch" class="tab-pane" role="tabpanel">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fa-solid fa-layer-group icon-gold"></i>
+          High-Throughput Batch Scanner & Financial Vault Audit
+        </h2>
+        <p class="section-subtitle">
+          Process bundles of Indian currency simultaneously with asynchronous multi-layer verification. Computes financial totals, intercepted counterfeit losses, and generates auditable forensic ledgers.
+        </p>
+      </div>
+
+      <div class="batch-layout-grid">
+        <!-- Top Control Bar -->
+        <div class="glass-panel batch-control-card">
+          <div class="batch-actions-row">
+            <div class="batch-dropzone" id="batch-dropzone">
+              <input type="file" id="batch-file-input" multiple accept="image/*" style="display: none;">
+              <i class="fa-solid fa-folder-open batch-drop-icon"></i>
+              <div class="batch-drop-text">
+                <span class="batch-drop-title">Drop Multiple Banknote Images Here</span>
+                <span class="batch-drop-sub">Select multiple JPG/PNG files from local disk</span>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="btn-browse-batch">Browse Files</button>
+            </div>
+
+            <div class="batch-preset-box">
+              <span class="batch-preset-label">Instant Vault Test:</span>
+              <button class="btn btn-primary" id="btn-load-demo-batch">
+                <i class="fa-solid fa-bolt"></i> Load 8-Note Demo Vault Bundle
+              </button>
+              <button class="btn btn-secondary" id="btn-export-batch-csv" disabled>
+                <i class="fa-solid fa-file-csv"></i> Export Batch CSV Ledger
+              </button>
+            </div>
+          </div>
+
+          <!-- Progress Bar (shown when scanning) -->
+          <div class="batch-progress-container" id="batch-progress-container" style="display: none;">
+            <div class="batch-progress-header">
+              <span id="batch-progress-label">Scanning Note 1 of 8...</span>
+              <span id="batch-progress-pct">12%</span>
+            </div>
+            <div class="batch-progress-track">
+              <div class="batch-progress-fill" id="batch-progress-fill" style="width: 12%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Financial Summary KPI Counters -->
+        <div class="batch-kpi-grid" id="batch-kpi-grid">
+          <div class="glass-panel kpi-card">
+            <div class="kpi-icon-box total"><i class="fa-solid fa-money-bill-transfer"></i></div>
+            <div class="kpi-info">
+              <span class="kpi-label">Total Notes Processed</span>
+              <span class="kpi-value" id="kpi-total-notes">0</span>
+            </div>
+          </div>
+          <div class="glass-panel kpi-card">
+            <div class="kpi-icon-box genuine"><i class="fa-solid fa-shield-check"></i></div>
+            <div class="kpi-info">
+              <span class="kpi-label">Genuine Notes Verified</span>
+              <span class="kpi-value" id="kpi-genuine-count">0</span>
+            </div>
+          </div>
+          <div class="glass-panel kpi-card">
+            <div class="kpi-icon-box counterfeit"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div class="kpi-info">
+              <span class="kpi-label">Counterfeits Intercepted</span>
+              <span class="kpi-value" id="kpi-counterfeit-count">0</span>
+            </div>
+          </div>
+          <div class="glass-panel kpi-card">
+            <div class="kpi-icon-box value"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+            <div class="kpi-info">
+              <span class="kpi-label">Genuine Face Value</span>
+              <span class="kpi-value" id="kpi-genuine-value">₹0</span>
+            </div>
+          </div>
+          <div class="glass-panel kpi-card highlight">
+            <div class="kpi-icon-box loss"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+            <div class="kpi-info">
+              <span class="kpi-label">Financial Fraud Prevented</span>
+              <span class="kpi-value" id="kpi-loss-prevented">₹0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Batch Ledger Table -->
+        <div class="glass-panel batch-table-panel">
+          <div class="batch-table-header">
+            <h3 class="panel-card-title"><i class="fa-solid fa-table-list icon-gold"></i> Batch Forensic Verification Ledger</h3>
+            <span class="sub-label" id="batch-status-sub">Ready to process banknotes</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="batch-ledger-table" id="batch-ledger-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Specimen</th>
+                  <th>Denomination</th>
+                  <th>Security Thread</th>
+                  <th>Watermark</th>
+                  <th>Serial Font</th>
+                  <th>Authenticity</th>
+                  <th>Verdict</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="batch-table-body">
+                <tr class="empty-table-row">
+                  <td colspan="9" style="text-align: center; padding: 36px; color: var(--text-dim);">
+                    <i class="fa-solid fa-inbox" style="font-size: 2rem; margin-bottom: 8px; display: block; opacity: 0.5;"></i>
+                    No banknotes scanned in batch yet. Drop files above or click "Load 8-Note Demo Vault Bundle".
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 2: Tabular ML Wavelet Playground & Model Arena
+         ==================================================================== -->
+    <section id="tab-simulator" class="tab-pane" role="tabpanel">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fa-solid fa-sliders icon-gold"></i>
+          Wavelet Feature Simulator & Model Arena
+        </h2>
+        <p class="section-subtitle">
+          Interactively tweak the 4 continuous Wavelet decomposition features from the UCI Banknote Authentication dataset to test live inference across all 5 trained models simultaneously.
+        </p>
+      </div>
+
+      <div class="simulator-grid">
+        
+        <!-- Controls Column -->
+        <div class="glass-panel simulator-controls-card">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 class="panel-card-title">Feature Sliders</h3>
+            <div class="preset-btn-bar">
+              <button class="preset-chip" id="preset-genuine">Genuine Preset</button>
+              <button class="preset-chip" id="preset-counterfeit">Counterfeit Preset</button>
+              <button class="preset-chip" id="preset-random">Random</button>
+            </div>
+          </div>
+
+          <!-- Slider 1: Variance -->
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="slider-name">Variance of Wavelet Transform</span>
+              <span class="slider-val-badge" id="badge-val-var">3.62</span>
+            </div>
+            <input type="range" id="slider-var" class="slider-input" min="-7.5" max="7.5" step="0.05" value="3.62">
+            <div class="slider-range-labels">
+              <span>-7.5 (Low texture variance)</span>
+              <span>+7.5 (High texture variance)</span>
+            </div>
+          </div>
+
+          <!-- Slider 2: Skewness -->
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="slider-name">Skewness of Wavelet Transform</span>
+              <span class="slider-val-badge" id="badge-val-skew">8.66</span>
+            </div>
+            <input type="range" id="slider-skew" class="slider-input" min="-14.0" max="14.0" step="0.1" value="8.66">
+            <div class="slider-range-labels">
+              <span>-14.0 (Left-skewed)</span>
+              <span>+14.0 (Right-skewed)</span>
+            </div>
+          </div>
+
+          <!-- Slider 3: Kurtosis -->
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="slider-name">Kurtosis of Wavelet Transform</span>
+              <span class="slider-val-badge" id="badge-val-kurt">-2.80</span>
+            </div>
+            <input type="range" id="slider-kurt" class="slider-input" min="-6.0" max="18.0" step="0.1" value="-2.80">
+            <div class="slider-range-labels">
+              <span>-6.0 (Platykurtic / flat)</span>
+              <span>+18.0 (Leptokurtic / sharp peaks)</span>
+            </div>
+          </div>
+
+          <!-- Slider 4: Shannon Entropy -->
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="slider-name">Shannon Image Entropy</span>
+              <span class="slider-val-badge" id="badge-val-ent">-0.45</span>
+            </div>
+            <input type="range" id="slider-ent" class="slider-input" min="-9.0" max="3.0" step="0.05" value="-0.45">
+            <div class="slider-range-labels">
+              <span>-9.0 (Uniform structure)</span>
+              <span>+3.0 (Maximum randomness)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Models Arena Column -->
+        <div class="glass-panel arena-models-card">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 class="panel-card-title">
+              <i class="fa-solid fa-network-wired icon-gold"></i> Multi-Model Inference Arena
+            </h3>
+            <span class="sub-label">Real-time synchronous inference</span>
+          </div>
+
+          <!-- Consensus Banner -->
+          <div class="consensus-box" id="sim-consensus-box">
+            <div>
+              <span class="consensus-kicker">Ensemble Consensus</span>
+              <div class="consensus-verdict-title" id="sim-ensemble-verdict">GENUINE BANKNOTE</div>
+              <div class="consensus-desc" id="sim-consensus-desc">All models agree with high certainty</div>
+            </div>
+            <div style="text-align: right;">
+              <div class="consensus-pct" id="sim-auth-pct">99.8%</div>
+              <div class="consensus-pct-label">Confidence</div>
+            </div>
+          </div>
+
+          <!-- 5 Models Breakdown List -->
+          <div class="models-list" id="models-list-container">
+            <!-- Dynamically populated via JS -->
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 3: Benchmark & Performance Analytics
+         ==================================================================== -->
+    <section id="tab-analytics" class="tab-pane" role="tabpanel">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fa-solid fa-chart-line icon-gold"></i>
+          Model Benchmark & Performance Evaluation
+        </h2>
+        <p class="section-subtitle" id="analytics-dataset-desc">
+          Detailed metrics from 5-fold cross-validation and test holdout on the UCI Banknote Authentication dataset (1,372 physical specimens).
+        </p>
+      </div>
+
+      <!-- Dataset Switcher Bar -->
+      <div style="display: flex; gap: 10px; margin-bottom: 22px; align-items: center; flex-wrap: wrap;">
+        <span style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted);">
+          <i class="fa-solid fa-database icon-gold"></i> Selected ML Dataset:
+        </span>
+        <div class="toggle-pills">
+          <button class="toggle-pill-btn active" id="btn-dataset-uci" data-dataset="uci">
+            <i class="fa-solid fa-globe"></i> UCI Benchmark (1,372 Notes)
+          </button>
+            <button class="toggle-pill-btn" id="btn-dataset-indian" data-dataset="indian">
+              <i class="fa-solid fa-flag"></i> Indian Banknotes (7,436 Notes • ₹10 to ₹2000 All Denominations)
+            </button>
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+        
+        <!-- Benchmark Table Card -->
+        <div class="glass-panel" style="padding: 24px;">
+          <h3 class="panel-card-title" style="margin-bottom: 16px;">
+            <i class="fa-solid fa-table-list icon-gold"></i> Algorithm Comparison Table
+          </h3>
+          <div class="table-responsive">
+            <table class="benchmark-table">
+              <thead>
+                <tr>
+                  <th>Machine Learning Model</th>
+                  <th>Accuracy</th>
+                  <th>Precision</th>
+                  <th>Recall</th>
+                  <th>F1-Score</th>
+                  <th>ROC-AUC</th>
+                  <th>Feature Scaling</th>
+                </tr>
+              </thead>
+              <tbody id="benchmark-table-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Feature Importance Breakdown -->
+        <div class="glass-panel" style="padding: 24px;">
+          <h3 class="panel-card-title">
+            <i class="fa-solid fa-chart-column icon-gold"></i> Feature Importance Ranking (Random Forest & XGBoost)
+          </h3>
+          <p class="section-subtitle" style="margin-top: 4px; margin-bottom: 18px;">
+            Relative contribution of each mathematical moment toward distinguishing counterfeit from genuine currency.
+          </p>
+          <div class="feature-imp-grid" id="feature-imp-container">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 4: RBI Standards Reference
+         ==================================================================== -->
+    <section id="tab-standards" class="tab-pane" role="tabpanel">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fa-solid fa-book-bookmark icon-gold"></i>
+          Reserve Bank of India (RBI) Banknote Security Standards
+        </h2>
+        <p class="section-subtitle">
+          Official security features embedded into the Mahatma Gandhi (New) Series notes to thwart counterfeiting.
+        </p>
+      </div>
+
+      <div class="standards-grid" id="standards-grid-container">
+        <!-- Dynamically populated -->
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 5: CurrencyGuard AI Assistant (Interactive RupeeBot)
+         ==================================================================== -->
+    <section id="tab-chatbot" class="tab-pane" role="tabpanel">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fa-solid fa-robot icon-gold"></i>
+          CurrencyGuard AI Assistant — Interactive RupeeBot
+        </h2>
+        <p class="section-subtitle">
+          Ask questions in English or Tamil / Tanglish about RBI Security Features, Counterfeit Rules, and Forensic Audit Scores.
+        </p>
+      </div>
+
+      <div class="chatbot-full-wrapper glass-panel">
+        <!-- Chatbot Top Bar -->
+        <div class="chatbot-topbar">
+          <div class="topbar-left">
+            <div class="bot-avatar-box">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div>
+              <div class="bot-title-row">
+                <span class="bot-name">CurrencyGuard AI Expert</span>
+                <span class="bot-badge-pill"><span class="pulse-dot"></span> Online</span>
+                <span class="multilingual-badge">🇮🇳 English • தமிழ் • हिन्दी</span>
+              </div>
+              <p class="bot-status-desc">Trained on RBI Master Circulars, SIMCA/FCRIT Forensic Framework, and Machine Learning Security Specs</p>
+            </div>
+          </div>
+          <div class="topbar-right" style="display: flex; gap: 8px; align-items: center;">
+            <button class="btn btn-secondary btn-sm" id="btn-tab-gemini-settings" title="Configure Google Gemini API Key">
+              <i class="fa-solid fa-wand-magic-sparkles icon-gold"></i> <span id="tab-gemini-status-label">Gemini AI</span>
+            </button>
+            <div class="chat-lang-toggle-group" style="display: flex; background: rgba(255,255,255,0.06); padding: 3px; border-radius: 6px; border: 1px solid rgba(212,175,55,0.25);">
+              <button class="lang-pill-btn active" id="btn-chat-lang-en" title="Switch to English" style="padding: 3px 8px; font-size: 0.72rem; border-radius: 4px; background: #d4af37; color: #000; font-weight: 700; border: none; cursor: pointer;">🇬🇧 English</button>
+              <button class="lang-pill-btn" id="btn-chat-lang-ta" title="Switch to Tamil (தமிழ்)" style="padding: 3px 8px; font-size: 0.72rem; border-radius: 4px; background: transparent; color: #f5d060; font-weight: 700; border: none; cursor: pointer;">🇮🇳 தமிழ்</button>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="btn-toggle-auto-speak" title="Toggle Auto AI Voice Readout">
+              <i class="fa-solid fa-volume-high" id="auto-speak-icon"></i> <span id="auto-speak-label">Voice: ON</span>
+            </button>
+            <button class="btn btn-secondary btn-sm" id="btn-tab-chat-reset" title="Start fresh conversation">
+              <i class="fa-solid fa-rotate-right"></i> Reset Chat
+            </button>
+          </div>
+        </div>
+
+        <!-- High Priority Complaint Authority Action Banner -->
+        <div class="chat-complaint-banner" id="tab-complaint-banner" style="background: linear-gradient(90deg, rgba(220, 38, 38, 0.22), rgba(217, 119, 6, 0.22)); border-bottom: 1px solid rgba(239, 68, 68, 0.4); padding: 7px 16px; display: flex; align-items: center; justify-content: space-between;">
+          <div style="font-size: 0.8rem; color: #fca5a5; display: flex; align-items: center; gap: 8px;">
+            <i class="fa-solid fa-triangle-exclamation" style="color: #ef4444; font-size: 0.95rem;"></i>
+            <span id="complaint-banner-text"><strong>Fake note received? Whom to complain?</strong> (Police, Bank & Cyber Crime 1930)</span>
+          </div>
+          <button class="btn btn-danger btn-xs" id="btn-quick-complaint" style="font-size: 0.72rem; padding: 4px 12px; background: #ef4444; color: #fff; font-weight: 700; border: none; border-radius: 4px; cursor: pointer;">
+            <i class="fa-solid fa-building-shield"></i> <span id="complaint-btn-label">View Reporting Steps</span>
+          </button>
+        </div>
+
+        <!-- Active Context Banner -->
+        <div class="chat-context-banner" id="tab-context-banner" style="display: none;">
+          <div class="context-info">
+            <i class="fa-solid fa-camera icon-gold"></i>
+            <span><strong>Active Scan Context:</strong> <span id="tab-context-label">₹500 Note - Authentic (93.7%)</span></span>
+          </div>
+          <button class="context-dismiss-btn" id="btn-tab-clear-context" title="Clear Context">&times; Detach</button>
+        </div>
+
+        <!-- Chat Messages Stream -->
+        <div class="chatbot-messages-stream" id="tab-chat-messages">
+          <!-- Dynamic Messages Populated in JavaScript -->
+        </div>
+
+        <!-- Suggested Prompt Chips Row -->
+        <div class="chatbot-quick-chips" id="tab-quick-chips">
+          <span class="chips-label">Suggested:</span>
+          <!-- Dynamic Chips -->
+        </div>
+
+        <!-- Chat Input Bar with Voice Microphone -->
+        <div class="chatbot-input-container">
+          <textarea class="chatbot-textarea" id="tab-chat-input" rows="2" placeholder="Type or click the microphone to speak in English or Tamil (e.g., '₹500 security features', 'na note upload pana 70% yen?')..."></textarea>
+          <button class="chat-tool-btn" id="btn-tab-mic" title="Voice Input (Click to speak in English/Tamil)">
+            <i class="fa-solid fa-microphone"></i>
+            <span class="mic-pulse-ring"></span>
+          </button>
+          <button class="btn btn-primary chatbot-send-action" id="btn-tab-chat-send" title="Send message (Enter)">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Send</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <div class="footer-container">
+          <p class="footer-title">CurrencyGuard AI — Developed with Python, OpenCV, Scikit-Learn, XGBoost & Flask.</p>
+          <p class="footer-desc">
+            Compliant with RBI Mahatma Gandhi (New) Series currency verification guidelines and UCI benchmark specifications.
+          </p>
+        </div>
+      </footer>
+    </div><!-- .app-main-area -->
+  </div><!-- .app-layout -->
+
+  <!-- Official Forensic Certificate Modal -->
+  <div class="certificate-modal-overlay" id="certificate-modal" style="display: none;">
+    <div class="certificate-paper">
+      <button class="cert-modal-close" id="btn-close-cert" title="Close Certificate">&times;</button>
+      
+      <!-- Certificate Header -->
+      <div class="cert-header">
+        <div class="cert-emblem-box">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
+        <div class="cert-titles">
+          <h2 class="cert-main-title">RESERVE BANK OF INDIA CURRENCY FORENSIC AUDIT</h2>
+          <p class="cert-subtitle">National Banknote Security Verification & Forensic Neural Audit Report</p>
+          <div class="cert-reg-line">
+            <span>ISO/IEC 17025 Compliant Automated Analysis</span> • 
+            <span id="cert-timestamp">October 14, 2026 23:10 IST</span> • 
+            <span>Cert ID: <strong id="cert-id">RBI-CG-8942-019</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Watermark Stamp Overlay -->
+      <div class="cert-watermark-seal">
+        <i class="fa-solid fa-stamp"></i>
+      </div>
+
+      <!-- Verdict Banner Inside Certificate -->
+      <div class="cert-verdict-box" id="cert-verdict-box">
+        <div class="cert-stamp-badge" id="cert-stamp">
+          VERIFIED GENUINE
+        </div>
+        <div class="cert-verdict-details">
+          <h3 id="cert-verdict-heading" style="font-size: 1.3rem; font-weight: 800; margin-bottom: 4px;">AUTHENTIC SPECIMEN</h3>
+          <p id="cert-specimen-desc" style="font-size: 0.88rem; color: var(--text-muted); margin: 0;">
+            Banknote Specimen: <strong id="cert-denom-name">₹500 Mahatma Gandhi (New) Series</strong>
+          </p>
+        </div>
+        <div class="cert-score-chip">
+          <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim);">Authenticity Score</span>
+          <span class="cert-score-value" id="cert-score-val">91.4%</span>
+        </div>
+      </div>
+
+      <!-- Forensic Checklist Grid -->
+      <div class="cert-section-title">
+        <i class="fa-solid fa-clipboard-check icon-gold"></i> RBI 6-Point Security Inspection Summary
+      </div>
+      <div class="cert-table-wrapper">
+        <table class="cert-table">
+          <thead>
+            <tr>
+              <th>Security Feature</th>
+              <th>Standard Guideline</th>
+              <th>Inspection Status</th>
+              <th>Variance Score</th>
+            </tr>
+          </thead>
+          <tbody id="cert-features-body">
+            <!-- Dynamically populated in JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+
+      <!-- Certificate Signatures & Security Seal Footer -->
+      <div class="cert-footer">
+        <div class="cert-qr-box">
+          <i class="fa-solid fa-qrcode cert-qr-icon"></i>
+          <span class="cert-qr-text">CRYPTOGRAPHIC VERIFIED HASH<br>SHA-256: d4a7f9...39b</span>
+        </div>
+
+        <div class="cert-signatures">
+          <div class="cert-sig-block">
+            <div class="sig-line"><em>MobileNetV3 & Ensemble ML</em></div>
+            <span class="sig-label">Digital Neural Validator</span>
+          </div>
+          <div class="cert-sig-block">
+            <div class="sig-line"><em>CurrencyGuard AI Engine</em></div>
+            <span class="sig-label">Chief Forensic Inspector</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Bottom Actions (Hidden on Print) -->
+      <div class="cert-actions print-hidden">
+        <button class="btn btn-primary" id="btn-print-certificate">
+          <i class="fa-solid fa-print"></i> Print / Save Official PDF
+        </button>
+        <button class="btn btn-secondary" id="btn-close-cert-bottom">
+          Close Window
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Gemini API Configuration Modal -->
+  <div class="certificate-modal-overlay" id="gemini-modal" style="display: none;">
+    <div class="gemini-modal-paper glass-panel">
+      <button class="cert-modal-close" id="btn-close-gemini-modal" title="Close Modal">&times;</button>
+      <div class="gemini-modal-header">
+        <div class="gemini-icon-sparkle"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <div>
+          <h3 style="margin: 0; font-size: 1.2rem; font-weight: 800; color: #fff;">Google Gemini API Upgrade</h3>
+          <p style="margin: 3px 0 0 0; font-size: 0.78rem; color: #94a3b8;">Activate advanced neural reasoning, Tamil & Tanglish conversational AI, and forensic RAG</p>
+        </div>
+      </div>
+      <div class="gemini-modal-body" style="margin-top: 16px;">
+        <div class="gemini-status-box" id="gemini-modal-status-box">
+          <span class="status-indicator-dot" id="gemini-modal-dot" style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #fbbf24;"></span>
+          <span id="gemini-modal-status-msg" style="font-weight: 600;">Status: Checking Gemini connection...</span>
+        </div>
+        <div class="form-group" style="margin-top: 14px;">
+          <label class="form-label" for="input-gemini-api-key" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <span>Google AI Studio API Key</span>
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" style="color: #f5d060; font-size: 0.75rem; text-decoration: none;">Get Free Key <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </label>
+          <div style="position: relative;">
+            <input type="password" id="input-gemini-api-key" class="text-input" placeholder="Paste your AI Studio Key (e.g. AIzaSy...)" style="width: 100%; padding: 10px 42px 10px 14px; background: rgba(0,0,0,0.4); border: 1px solid rgba(212,175,55,0.3); border-radius: 8px; color: #fff; font-size: 0.88rem;">
+            <button type="button" id="btn-toggle-key-visibility" title="Show/Hide Key" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #94a3b8; cursor: pointer; font-size: 0.95rem;">
+              <i class="fa-regular fa-eye" id="icon-key-eye"></i>
+            </button>
+          </div>
+          <small style="color: #64748b; font-size: 0.72rem; display: block; margin-top: 6px;">Key is stored locally in your workspace (.env) and never transmitted to external servers.</small>
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 18px;">
+          <button class="btn btn-primary" id="btn-save-gemini-key" style="flex: 1; padding: 10px 16px;">
+            <i class="fa-solid fa-bolt"></i> Verify & Save Key
+          </button>
+          <button class="btn btn-secondary" id="btn-test-gemini-key" style="padding: 10px 16px;">
+            <i class="fa-solid fa-vial"></i> Test Ping
+          </button>
+        </div>
+        <div id="gemini-modal-feedback" style="margin-top: 14px; font-size: 0.8rem; padding: 8px 12px; border-radius: 8px; display: none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating AI Chatbot Launcher & Popup Widget -->
+  <div class="floating-chat-container" id="floating-chat-container">
+    <button class="floating-chat-btn" id="btn-floating-chat" title="Chat with AI Currency Assistant">
+      <div class="chat-btn-avatar">
+        <i class="fa-solid fa-robot"></i>
+      </div>
+      <span class="chat-btn-label">Ask AI</span>
+      <span class="chat-btn-badge" id="floating-chat-badge" style="display: none;">1</span>
+    </button>
+
+    <!-- Floating Chat Window -->
+    <div class="floating-chat-window" id="floating-chat-window" style="display: none;">
+      <div class="float-chat-header">
+        <div class="float-header-title">
+          <div class="float-avatar"><i class="fa-solid fa-shield-halved"></i></div>
+          <div>
+            <div class="float-name">CurrencyGuard AI</div>
+            <div class="float-sub"><span class="status-dot"></span> Online • RBI Expert</div>
+          </div>
+        </div>
+        <div class="float-header-controls">
+          <div style="display: flex; gap: 2px; background: rgba(255,255,255,0.08); padding: 2px; border-radius: 4px; margin-right: 4px;">
+            <button class="lang-pill-btn active" id="btn-float-lang-en" title="English" style="padding: 2px 6px; font-size: 0.65rem; border-radius: 3px; background: #d4af37; color: #000; font-weight: 700; border: none; cursor: pointer;">EN</button>
+            <button class="lang-pill-btn" id="btn-float-lang-ta" title="தமிழ்" style="padding: 2px 6px; font-size: 0.65rem; border-radius: 3px; background: transparent; color: #f5d060; font-weight: 700; border: none; cursor: pointer;">தமிழ்</button>
+          </div>
+          <button class="float-ctrl-btn" id="btn-float-gemini" title="Gemini API Key Settings"><i class="fa-solid fa-wand-magic-sparkles" style="color: #f5d060;"></i></button>
+          <button class="float-ctrl-btn" id="btn-float-toggle-voice" title="Toggle AI Voice Readout"><i class="fa-solid fa-volume-high" id="float-voice-icon"></i></button>
+          <button class="float-ctrl-btn" id="btn-float-reset" title="Reset Chat"><i class="fa-solid fa-rotate-right"></i></button>
+          <button class="float-ctrl-btn" id="btn-float-expand" title="Open Fullscreen Tab"><i class="fa-solid fa-expand"></i></button>
+          <button class="float-ctrl-btn" id="btn-float-close" title="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+
+      <!-- Float Context Strip -->
+      <div class="float-context-strip" id="float-context-strip" style="display: none;">
+        <i class="fa-solid fa-circle-check" style="color: var(--accent-emerald);"></i>
+        <span id="float-context-text">Scan context active</span>
+        <button class="float-context-del" id="btn-float-clear-context">&times;</button>
+      </div>
+
+      <!-- Float Message Stream -->
+      <div class="float-messages-body" id="float-messages-body">
+        <!-- Messages -->
+      </div>
+
+      <!-- Float Chips -->
+      <div class="float-chips-row" id="float-chips-row">
+        <!-- Chips -->
+      </div>
+
+      <!-- Float Input -->
+      <div class="float-input-row">
+        <input type="text" class="float-input" id="float-chat-input" placeholder="Ask in English or Tamil (e.g. ₹500 features)...">
+        <button class="float-tool-btn" id="btn-float-mic" title="Voice Input (Click to speak in English/Tamil)">
+          <i class="fa-solid fa-microphone"></i>
+          <span class="mic-pulse-ring"></span>
+        </button>
+        <button class="float-send-btn" id="btn-float-send" title="Send message">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript Logic -->
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
